@@ -1,6 +1,7 @@
 ﻿using System.Collections.Concurrent;
 using TransacoesApi.Donain.Entities;
 using TransacoesApi.Donain.Interfaces;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace TransacoesApi.Application.Services
 {
@@ -24,7 +25,12 @@ namespace TransacoesApi.Application.Services
 
             _transacoes.Adicionar(data);
 
-            _logger.LogInformation($"Transação adicionada: {data.Valor}");            
+            _logger.LogInformation($"Transação adicionada: {data.Valor}");
+        }
+
+        public StatsModel ObterTransacoes()
+        {
+            return _transacoes.ObterTransacoes();
         }
     }
 }

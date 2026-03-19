@@ -2,7 +2,7 @@
 
 namespace TransacoesApi.Donain.Entities
 {
-    public class EstatisticaModel
+    public class StatsModel
     {
         [JsonPropertyName("count")]
         public long TotalTransacoes { get; set; }

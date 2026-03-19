@@ -4,6 +4,7 @@ namespace TransacoesApi.Donain.Interfaces
 {
     public interface ITransactionRepository
     {
-        void Adicionar(TransactionModel transacao); 
+        void Adicionar(TransactionModel transacao);
+        StatsModel ObterTransacoes();
     }
 }
