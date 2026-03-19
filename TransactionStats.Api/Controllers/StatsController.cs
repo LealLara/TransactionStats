@@ -15,6 +15,10 @@ namespace TransactionStats.Api.Controllers
             _service = service;
         }
 
+        /// <summary>
+        /// Obtém estatísticas das transações realizadas nos últimos 60 segundos,
+        /// incluindo total de transações, saldo, média, valor mínimo e máximo.
+        /// </summary> 
         [HttpGet]
         public IActionResult Get()
         {

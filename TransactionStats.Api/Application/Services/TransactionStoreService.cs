@@ -15,6 +15,9 @@ namespace TransacoesApi.Application.Services
             _transacoes = transacoes;
         }
 
+        /// <summary>
+        /// Adiciona uma nova transação à fila de processamento.
+        /// </summary>
         public void Adicionar(TransactionModel data)
         {
             if (data == null) throw new Exception("Requisição inválida!");
@@ -28,9 +31,21 @@ namespace TransacoesApi.Application.Services
             _logger.LogInformation($"Transação adicionada: {data.Valor}");
         }
 
+        /// <summary>
+        /// Obtém estatísticas das transações realizadas nos últimos 60 segundos,
+        /// incluindo total de transações, saldo, média, valor mínimo e máximo.
+        /// </summary>
         public StatsModel ObterTransacoes()
         {
             return _transacoes.ObterTransacoes();
+        }
+
+        /// <summary>
+        /// Remove todas as transações armazenadas na fila.
+        /// </summary>
+        public void Limpar()
+        {
+            _transacoes.Limpar();
         }
     }
 }

@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc; 
+﻿using System.Transactions;
+using Microsoft.AspNetCore.Mvc;
+using TransacoesApi.Donain.Entities;
 using TransacoesApi.Donain.Interfaces;
 using TransactionStats.Api.Dto;
 
@@ -14,16 +16,36 @@ namespace TransactionStats.Api.Controllers
         {
             _service = service;
         }
-
+        /// <summary>
+        /// Adiciona uma nova transação à fila de processamento.
+        /// </summary>
         [HttpPost]
-        public IActionResult Post([FromBody] TransactionDTO transacao)
+        public IActionResult Post([FromBody] TransactionDTO valor)
         {
-            if (!ModelState.IsValid)
-                return BadRequest("Modelo inválido!");
+            TransactionModel valorReal = valor.ToModel();
 
-            _service.Adicionar(transacao.ToModel());
+            if (valorReal == null)
+                return BadRequest();
+
+            if (valorReal.Valor < 0)
+                return UnprocessableEntity();
+
+            if (valorReal.DataHora > DateTimeOffset.UtcNow)
+                return UnprocessableEntity();
+             
+            _service.Adicionar(valorReal);
 
             return Created("", null);
+        }
+
+        /// <summary>
+        /// Remove todas as transações armazenadas na fila.
+        /// </summary>
+        [HttpDelete]
+        public IActionResult Delete()
+        {
+            _service.Limpar();
+            return Ok();
         }
     }
 }

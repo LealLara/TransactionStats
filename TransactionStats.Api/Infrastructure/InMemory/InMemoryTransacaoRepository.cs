@@ -9,9 +9,16 @@ namespace TransacoesApi.Infrastructure.InMemory
     {
         private readonly ConcurrentQueue<TransactionModel> _transacoes = new();
 
+        /// <summary>
+        /// Adiciona uma nova transação à fila de processamento.
+        /// </summary>
         public void Adicionar(TransactionModel transacao)
             => _transacoes.Enqueue(transacao);
 
+        /// <summary>
+        /// Obtém estatísticas das transações realizadas nos últimos 60 segundos,
+        /// incluindo total de transações, saldo, média, valor mínimo e máximo.
+        /// </summary>
         public StatsModel ObterTransacoes()
         {
             DateTimeOffset agora = DateTimeOffset.UtcNow;
@@ -32,6 +39,15 @@ namespace TransacoesApi.Infrastructure.InMemory
                 AporteMinimo = ultimas.Min(t => t.Valor).RoundMoney(),
                 AporteMaximo = ultimas.Max(t => t.Valor).RoundMoney()
             };
+        }
+
+
+        /// <summary>
+        /// Remove todas as transações armazenadas na fila.
+        /// </summary>
+        public void Limpar()
+        {
+            _transacoes.Clear();
         }
     }
 }
